@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  safeconnect:
+    build: .
+    container_name: safeconnect_app
+    ports:
+      - "8000:8000"
+    environment:
+      - JWT_SECRET_KEY=safeconnect-super-secure-jwt-secret-key-2026
+      - DATABASE_URL=sqlite:///./safeconnect.db
+    volumes:
+      # Persistent storage for SQLite database so container rebuilds don't wipe data
+      - safeconnect_data:/app/data
+    restart: always
+
+volumes:
+  safeconnect_data:
